@@ -1,26 +1,90 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --stranger-red: #E50914;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme='retro'] {
+  --background: #fdf6e3;
+  /* Solarized light-ish or cream */
+  --foreground: #2d3436;
+  --upside-down-bg: #fdf6e3;
+  --stranger-red: #0984e3;
+  /* Blue for 'Normal' reality */
+  --abyss-purple: #6c5ce7;
+  --neon-blue: #00cec9;
+
+  /* Retro / Lab Specifics */
+  --font-heading: var(--font-inter);
+  --radius: 0px;
+  --border-style: dashed;
+  --shadow-glow: 4px 4px 0px rgba(0, 0, 0, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+[data-theme='upside-down'] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --upside-down-bg: #0a0a0a;
+  --stranger-red: #E50914;
+  --abyss-purple: #4b0082;
+  --neon-blue: #04d9ff;
+
+  /* Horror Specifics */
+  --font-heading: var(--font-cinzel);
+  --radius: 1rem;
+  --border-style: solid;
+  --shadow-glow: 0 0 20px rgba(229, 9, 20, 0.4);
+}
+
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.7), 0 0 20px rgba(229, 9, 20, 0.5);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(4, 217, 255, 0.7), 0 0 20px rgba(4, 217, 255, 0.5);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fog Animation */
+.fog-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fog-img {
+  position: absolute;
+  height: 100vh;
+  width: 300vw;
+  z-index: 1;
+  opacity: 0.8;
+  background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+  background-size: contain;
+  animation: fog 60s linear infinite;
+}
+
+.fog-img-2 {
+  z-index: 2;
+  background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog2.png') repeat-x;
+  background-size: contain;
+  animation: fog 40s linear infinite;
+  margin-left: -200px;
+}
+
+@keyframes fog {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-200vw, 0, 0);
+  }
 }
